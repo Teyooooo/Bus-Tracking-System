@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinates</title>
+    <style>
+        #show-details{
+            display: flex;
+            flex-direction: row;
+        }
+
+        fieldset{
+            width: 150px;
+        }
+
+        legend{
+            font-weight: bolder;
+        }
+
+        #coordinates{
+            margin-top: 10px;
+            font-size: medium;
+            border-collapse: collapse;
+            width: 360px;
+        }
+
+        #coordinates td, th {
+            border: 2px solid black;
+            padding: 8px;
+        }
+
+        .table-top{
+            display: flex;
+            align-items: end;
+            margin-bottom: 0;
+            padding: 0;
+            height: 60px;
+        }
+
+        .table-top p{
+            font-size: 25px;
+            font-weight: bolder;
+            margin: 0;
+        }
+
+        .table-top button{
+            height: 40px;
+            width: auto;
+            margin-left: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h2>From Database (bus1)</h2>
+    <div id="show-details">
+        <fieldset>
+            <legend>Latitude</legend>
+            <p id="lat"></p>
+        </fieldset>
+        <fieldset>
+            <legend>Longitude</legend>
+            <p id="lng"></p>
+        </fieldset>
+        <fieldset>
+            <legend>Timestamp</legend>
+            <p id="time"></p>
+        </fieldset>
+    </div>
+
+    <div class="table-top">
+        <p>Logs</p>
+        <button id="download-btn">Download as CSV</button>
+    </div>
+    <table id="coordinates">
+        <thead>
+            <tr>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+    </table>
+
+    <script type="module" src="coordinates.js"></script>
+</body>
+</html>

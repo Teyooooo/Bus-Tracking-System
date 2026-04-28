@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/x-icon" href="..\res\logo.svg">
+    <link rel="stylesheet" href="..\css\style.css">
+    <link rel="stylesheet" href="..\css\style_steps.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Calistoga:wght@400&display=swap" rel="stylesheet">
+    <script src='https://unpkg.com/tesseract.js@v2.1.0/dist/tesseract.min.js'></script>
+
+    <title>Web-Based Bus Tracking System</title>
+
+</head>
+<body>
+    <div id="back_btn">
+        <img src="..\res\arrow_back.svg" onclick="backToBooking()" alt="Back"/>
+    </div>
+    <div id="howToBook">
+        <div>
+            <p>Step 1</p>
+            <center><p>Open <img src="https://www.gcash.com/wp-content/uploads/2019/07/gcash-logo.png" height="25px"> App</p></center>
+        </div>
+        <div>
+            <p>Step 2</p>
+            <!-- <p>Go to "<u>Send Money</u>"</p> -->
+            <img class="tutorial" src="../res/gcash_steps/gcash_01.jfif" alt="">
+        </div>      
+        <div>
+            <p>Step 3</p>
+            <!-- <p>Then, "<u>Express Send</u>"</p> -->
+            <img class="tutorial" src="../res/gcash_steps/gcash_02.jfif" alt="">
+        </div>  
+        <div>
+            <p>Step 4</p>
+            <p>Enter this Phone Number:</p>
+            <div class="copy-link">
+                <input type="text" class="copy-link-input" id="phone_number" value="" readonly>
+                <button type="button" class="copy-link-button" id="phone_number_btn">
+                    <img src="../res/content_copy.svg" alt="">
+                </button>
+            </div>
+            <img class="tutorial" src="../res/gcash_steps/gcash_03.jfif" alt="">
+        </div>  
+        <div>
+            <p>Step 5</p>
+            <p>You're Total Amount:</p>
+            <div class="copy-link">
+                <input type="text" class="copy-link-input" id="total_amount" value="" readonly>
+                <button type="button" class="copy-link-button" id="total_amount_btn">
+                    <img src="../res/content_copy.svg" alt="">
+                </button>
+            </div>
+            <img class="tutorial" src="../res/gcash_steps/gcash_04.jfif" alt="">
+            <p>Leave "Message" as blank, then press <u>NEXT</u></p>
+        </div>  
+        <div>
+            <p>Step 6</p>
+            <center><p>Confirmed your transaction</p></center>
+        </div>
+        <div>
+            <p>Step 7</p>
+            <p>Secured a screenshot of the receipt</p>
+            <img class="tutorial" src="../res/gcash_steps/gcash_05.jfif" alt=""><br>
+            <!-- <p>Present it to the Conductor for verification of booking.</p> -->
+        </div>
+        <div>
+            <p>Step 8</p>
+            <!-- <p>Upload your receipt here for confirmation</p> -->
+            <input type="file" accept="img/*" id="confirmation_receipt">
+            <label for="confirmation_receipt" id="label_confirmation">Tap Here to <br> Upload your Receipt</label>
+        </div>
+    </div>
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+    <Script>
+        function backToBooking(){
+            window.location.href = "../html/book.html"
+        }
+    </Script>
+
+    <script type="module" src="../js/steps.js"></script>
+</body>
+</html>

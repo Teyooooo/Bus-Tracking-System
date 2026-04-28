@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web-Based Bus Tracking System</title>
+
+    <link rel="icon" type="image/x-icon" href="..\res\logo.svg">
+    <link rel="stylesheet" href="../css/style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Calistoga:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            color: #fff;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #progressContainer {
+            width: 100%;
+            background-color: hsla(0, 0%, 95%, 0);
+            height: 7px;
+            flex-grow: 0;
+        }
+        #progressBar {
+            width: 0%;
+            height: 100%;
+            background-color: #4caf50;
+        }
+        #midText{
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #mid{
+            font-size: 50px;
+        }
+        #bot{
+            flex-grow: 0;
+            font-size: 20px;
+            padding-bottom: 110px;
+        }
+
+        @media(max-width: 790px){
+            #mid{
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="progressContainer">
+        <div id="progressBar"></div>
+    </div>
+
+    <div id="midText">
+    <p id="mid">
+        Thank you for Booking in our Bus. <br> <br> <br>
+        Present your Receipt to the Conductor for verification of booking.
+    </p>
+    </div>
+
+    <p id="bot">Click <a href="../index.html">here</a> to Redirect to HOME</p>
+
+    <script>
+        function startProgressAndCountdown() {
+            const progressBar = document.getElementById("progressBar");
+            let width = 0; // Start from 0%
+            let timeLeft = 10; // 10 seconds countdown
+
+            const interval = setInterval(function() {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    window.location.href = "../index.html"
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+
+                    if (width % 10 === 0) { // Update countdown every second (10% represents 1 second)
+                        timeLeft--;
+                    }
+                }
+            }, 100); // 10000ms / 100 steps = 100ms per step
+        }
+
+        // Start progress bar and countdown when the page loads
+        window.onload = startProgressAndCountdown;
+    </script>
+</body>
+</html>
